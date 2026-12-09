@@ -1,9 +1,12 @@
-FROM python:3.12
+FROM python:3.14
 
-ARG OPENSAMPL_VERSION=1.1.5
+ARG OPENSAMPL_VERSION=1.2.6
 
 WORKDIR /
-RUN pip install --no-cache-dir "opensampl[migrations]==${OPENSAMPL_VERSION}" alembic
+RUN pip install --no-cache-dir \
+    "opensampl[migrations]==${OPENSAMPL_VERSION}" \
+    "mako>=1.4.2,<2" \
+    "urllib3>=2.8.0,<3"
 
 RUN useradd -m alembic
 USER alembic
