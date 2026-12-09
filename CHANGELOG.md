@@ -39,6 +39,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 
 -->
+## [1.3.0] - YYYY-MM-DD
+### Added
+- 🔥 Device-specific GPSD TPV metric collection via `gpspipe`
 ## [1.2.6] = 2026-10-26
 ### Security
 - 🔐 Remediated Dependabot alerts by raising python minor and patch groups
