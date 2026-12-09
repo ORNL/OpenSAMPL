@@ -13,6 +13,7 @@ nav:
     - Expected Table Format: guides/expected_table_format.md
     - Create: guides/create_probe_type.md
   - Server: guides/opensampl-server.md
+  - Value Backfill: guides/value-backfill.md
   - Collect: guides/collection.md
   - Automatic Ingest: guides/automatic_ingest.md
   - NTP Extension: guides/ntp-extension.md
@@ -41,6 +42,7 @@ nav:
     - access_orm: api/db/access_orm.md
     - orm: api/db/orm.md
   - helpers:
+    - convert_value: api/helpers/convert_value.md
     - geolocator: api/helpers/geolocator.md
   - load:
     - data: api/load/data.md
