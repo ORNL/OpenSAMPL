@@ -3,7 +3,7 @@
 # without it the stage is empty and the released version is installed from PyPI.
 FROM scratch AS wheel
 
-FROM python:3.14
+FROM python:3.14-slim
 
 ARG OPENSAMPL_VERSION=1.2.7
 
@@ -14,10 +14,8 @@ RUN --mount=type=bind,from=wheel,target=/wheels \
     else \
         spec="opensampl[migrations]==${OPENSAMPL_VERSION}"; \
     fi && \
-    pip install --no-cache-dir \
-    "${spec}" \
-    "mako>=1.4.2,<2" \
-    "urllib3>=2.8.0,<3"
+    pip install --only-binary=:all: --no-cache-dir \
+    "${spec}"
 
 RUN useradd -m alembic
 USER alembic

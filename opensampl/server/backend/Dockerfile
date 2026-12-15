@@ -3,7 +3,7 @@
 # without it the stage is empty and the released version is installed from PyPI.
 FROM scratch AS wheel
 
-FROM python:3.14 AS base
+FROM python:3.14-slim AS base
 ARG OPENSAMPL_VERSION=1.2.7
 
 WORKDIR /tmp
@@ -17,10 +17,9 @@ RUN --mount=type=bind,from=wheel,target=/wheels \
     else \
         spec="opensampl[backend]==${OPENSAMPL_VERSION}"; \
     fi && \
-    pip install --no-cache-dir \
-    "${spec}" \
-    "anyio>=4.14.2,<5" \
-    "urllib3>=2.8.0,<3"
+    pip install --only-binary=:all: --no-cache-dir \
+    "${spec}"
+
 
 CMD ["uvicorn", "opensampl.server.backend.main:app", "--proxy-headers", "--host", "0.0.0.0", "--port", "8000"]
 
