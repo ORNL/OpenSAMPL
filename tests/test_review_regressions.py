@@ -112,6 +112,23 @@ def test_environment_key_survives_database_outage_and_legacy_fallback(backend, m
         assert backend.get_keys() == ["current"]
 
 
+@pytest.mark.parametrize("api_key", [None, ""])
+def test_missing_api_key_skips_lookup(backend, monkeypatch, api_key):
+    monkeypatch.setattr(backend, "USE_API_KEY", True)
+    with patch.object(backend, "get_keys") as get_keys:
+        with pytest.raises(HTTPException) as exc:
+            backend.require_api_key()(api_key)
+        assert exc.value.status_code == 403
+        get_keys.assert_not_called()
+
+
+def test_disabled_auth_skips_lookup(backend, monkeypatch):
+    monkeypatch.setattr(backend, "USE_API_KEY", False)
+    with patch.object(backend, "get_keys") as get_keys:
+        assert backend.require_api_key()(None) is None
+        get_keys.assert_not_called()
+
+
 def test_bootstrap_and_invalid_key_behavior(backend, monkeypatch):
     monkeypatch.setattr(backend, "USE_API_KEY", True)
     with patch.object(backend, "get_keys", return_value=[]):

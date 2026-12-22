@@ -110,10 +110,13 @@ def get_keys():
 def require_api_key(bootstrap: bool = False):
     """Return function to validate api key with or without bootstrap."""
 
-    def validate_api_key(api_key: str = Security(api_key_header)) -> str | None:
+    def validate_api_key(api_key: str | None = Security(api_key_header)) -> str | None:
         """Validate provided API key"""
         if not USE_API_KEY:
             return None  # Security is disabled
+
+        if not api_key and not bootstrap:
+            raise HTTPException(status_code=403, detail="Invalid or missing API key")
 
         keys = get_keys()
         if not keys and bootstrap:
