@@ -47,7 +47,7 @@ class INSERT_MARKERS:  # noqa N801
         comment_marker="# --- CUSTOM VENDORS ---",
     )
     METRICS = InsertMarker(
-        filepath=opensampl_root / "metrics.py",
+        filepath=opensampl_root / "metrics" / "custom.py",
         template_name="metric_template.txt",
         comment_marker="# --- CUSTOM METRICS ---",
     )

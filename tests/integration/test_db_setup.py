@@ -5,6 +5,8 @@ Smoke tests to verify the test database spun up and seeded correctly.
 """
 
 import pytest
+
+pytestmark = pytest.mark.integration
 from sqlalchemy import text
 
 from opensampl.db.orm import Defaults as DBDefaults
